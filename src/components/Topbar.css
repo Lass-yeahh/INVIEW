@@ -1,0 +1,31 @@
+.topbar {
+    height: 80px;
+    background: #37474F;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.topbar-title {
+    margin: 0;
+    font-size: 22px;
+    flex: 1;
+}
+
+.topbar-right {
+    font-size: 22px;
+}

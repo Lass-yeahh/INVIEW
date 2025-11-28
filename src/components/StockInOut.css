@@ -1,0 +1,79 @@
+.stock-container {
+    width: 90%;
+    margin: auto;
+    max-width: 800px;
+}
+
+.stock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.stock-form input,
+.stock-form select {
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+.stock-form button {
+    background: #263238;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.msg {
+    background: #dff0d8;
+    color: #2e7d32;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.tx-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tx-table th,
+.tx-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.green {
+    color: green;
+    font-weight: bold;
+}
+
+.red {
+    color: red;
+    font-weight: bold;
+}
+
+.tx-table thead tr {
+    background-color: #263238;
+    color: #ffffff;
+
+}
+
+.tx-table td.green,
+.tx-table td.red {
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+}
+
+.tx-table th,
+.tx-table td {
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 500;
+}
