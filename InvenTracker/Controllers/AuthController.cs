@@ -1,9 +1,7 @@
-﻿using InvenTracker.Data;
-using InvenTracker.DTO;
-using InvenTracker.Models;
+﻿using InvenTracker.DTO;
 using InvenTracker.Services;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace InvenTracker.Controllers
 {
@@ -11,60 +9,31 @@ namespace InvenTracker.Controllers
     [Route("api/[controller]")]
     public class AuthController : ControllerBase
     {
-        private readonly ApplicationDbContext _context;
-        private readonly JwtService _jwtService;
+        private readonly IAuthService _authService;
 
-        public AuthController(ApplicationDbContext context, JwtService jwtService)
+        public AuthController(IAuthService authService)
         {
-            _context = context;
-            _jwtService = jwtService;
+            _authService = authService;
         }
-
         [HttpPost("register")]
         public async Task<IActionResult> Register(Register dto)
         {
-            if (await _context.users.AnyAsync(u => u.Username == dto.Username))
+            var result = await _authService.RegisterAsync(dto);
+
+            if (result == null)
                 return BadRequest("Username already exists");
 
-            var user = new User
-            {
-                Username = dto.Username.Trim(),
-                PasswordHash = dto.Password.Trim(), 
-                Role = dto.Role
-            };
-
-            _context.users.Add(user);
-            await _context.SaveChangesAsync();
-            return Ok("User registered successfully");
+            return Ok(result);
         }
-
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            var username = dto.Username.Trim();
-            var password = dto.Password.Trim();
+            var auth = await _authService.LoginAsync(dto);
 
-            var user = await _context.users
-                .FirstOrDefaultAsync(u => u.Username == username);
-
-            if (user == null || user.PasswordHash != password)
+            if (auth == null)
                 return Unauthorized("Invalid credentials");
 
-            var token = _jwtService.GenerateToken(user);
-
-            return Ok(new AuthResponseDto
-            {
-                Username = user.Username,
-                Role = user.Role,
-                Token = token
-            });
+            return Ok(auth);
         }
     }
 }
-
-
-
-
-
-
-        

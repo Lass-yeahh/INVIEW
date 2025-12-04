@@ -2,9 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 namespace InvenTracker.Data
 {
-    public class ApplicationDbContext:DbContext
+    public class InviewDbContext:DbContext
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+        public InviewDbContext(DbContextOptions<InviewDbContext> options) : base(options) { }
         public DbSet<Inventory> inventories { get; set; }
         public DbSet<Transaction> transactions { get; set; }
         public DbSet<User> users { get; set; }

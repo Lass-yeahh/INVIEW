@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace InvenTracker.Migrations
 {
-    [DbContext(typeof(ApplicationDbContext))]
+    [DbContext(typeof(InviewDbContext))]
     [Migration("20251110155946_Initial Migration")]
     partial class InitialMigration
     {

@@ -1,4 +1,5 @@
 using InvenTracker.Data;
+using InvenTracker.Repositories;
 using InvenTracker.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -13,8 +14,10 @@ namespace InvenTracker
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddControllers();
-            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            // Configure database connection
+            builder.Services.AddDbContext<InviewDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            // Enable CORS
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowAll", policy =>
@@ -24,7 +27,15 @@ namespace InvenTracker
                           .AllowAnyMethod();
                 });
             });
+            // Register services and repositories
+            builder.Services.AddScoped<IInventoryRepository, InventoryRepository>();
+            builder.Services.AddScoped<IInventoryService, InventoryService>();
+            builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+            builder.Services.AddScoped<ITransactionService, TransactionService>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<JwtService>();
+            // Configure JWT authentication
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {
@@ -73,11 +84,13 @@ namespace InvenTracker
     });
             });
             var app = builder.Build();
+            // Enable Swagger in development
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            // Apply middleware
             app.UseHttpsRedirection();
             app.UseAuthentication();
             app.UseCors("AllowAll");
