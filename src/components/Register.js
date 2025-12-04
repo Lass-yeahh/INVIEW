@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./Register.css";
+import "../styles/Register.css";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -10,20 +10,21 @@ function Register() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const navigate = useNavigate();
-
+    // Default role for new users
     const role = "staff";
 
     const submit = async (e) => {
         e.preventDefault();
         setError("");
         setSuccess("");
-
+        // Validate password match
         if (password !== confirmPassword) {
             setError("Passwords do not match");
             return;
         }
 
         try {
+            // Send registration request to backend
             await axios.post("https://localhost:7195/api/Auth/register", {
                 Username: username,
                 Password: password,
@@ -37,6 +38,7 @@ function Register() {
             }, 1500);
 
         } catch (err) {
+            // Handle registration errors
             if (err.response && err.response.data) {
                 setError(err.response.data.message || "Registration failed");
             } else {

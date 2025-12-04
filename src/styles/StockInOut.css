@@ -4,6 +4,12 @@
     max-width: 800px;
 }
 
+.stock-container h2,
+.stock-container h3 {
+    color: #124B84;
+    font-weight: 600;
+}
+
 .stock-form {
     display: flex;
     flex-direction: column;
@@ -21,8 +27,8 @@
 }
 
 .stock-form button {
-    background: #263238;
-    color: white;
+    background: #124B84;
+    color: #e5e7eb;
     border: none;
     padding: 10px;
     border-radius: 6px;
@@ -47,6 +53,9 @@
 .tx-table td {
     border: 1px solid #ddd;
     padding: 8px;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 500;
 }
 
 .green {
@@ -59,21 +68,14 @@
     font-weight: bold;
 }
 
-.tx-table thead tr {
-    background-color: #263238;
-    color: #ffffff;
-
+.tx-table thead tr,
+.tx-table thead th {
+    background-color: #124B84 !important;
+    color: #e5e7eb !important;
 }
 
 .tx-table td.green,
 .tx-table td.red {
     font-weight: 600;
     font-family: "Inter", sans-serif;
-}
-
-.tx-table th,
-.tx-table td {
-    text-align: center;
-    vertical-align: middle;
-    font-weight: 500;
 }

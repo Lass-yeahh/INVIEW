@@ -2,7 +2,7 @@
     height: calc(100vh - 60px);
     overflow: hidden;
     transition: width 0.28s ease, padding 0.28s ease;
-    background: #1e293b;
+    background: #124B84;
     color: #e5e7eb;
     box-sizing: border-box;
     display: flex;
@@ -37,7 +37,7 @@
 }
 
 .sidebar-nav a:hover {
-    background: rgba(148, 163, 184, 0.25);
+    background: rgba(255, 255, 255, 0.25);
 }
 
 .alert-container {
@@ -55,7 +55,7 @@
 .alert-number {
     font-weight: bold;
     font-size: 14px;
-    color: white;
+    color: #e5e7eb;
 }
 
 @keyframes blink {
@@ -83,19 +83,18 @@
     padding: 10px 12px;
     border-radius: 6px;
     text-decoration: none;
-    background: #b91c1c;
-
-    color: #ffffff;
+    background: #C74627;
+    color: #e5e7eb;
     font-weight: 500;
     font-size: 15px;
     width: 100%;
-
     box-sizing: border-box;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .logout-icon:hover {
-    background: #b91c1c;
+    background: #C74627;
+    opacity: 0.9;
 }
 
 .logout-icon-symbol {

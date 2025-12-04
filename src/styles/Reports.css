@@ -13,7 +13,7 @@
     text-align: center;
     margin-bottom: 25px;
     font-size: 2rem;
-    color: #1f2937;
+    color: #124B84;
     font-weight: 600;
 }
 
@@ -34,7 +34,7 @@
 .filters-section label {
     margin-bottom: 6px;
     font-weight: 600;
-    color: #4b5563;
+    color: #374151;
 }
 
 .filters-section select,
@@ -68,7 +68,7 @@
 .summary-single-card h3 {
     margin-bottom: 15px;
     font-size: 1.5rem;
-    color: #1f2937;
+    color: #124B84;
     font-weight: 600;
 }
 
@@ -99,8 +99,8 @@
 }
 
 .report-table thead {
-    background-color: #37474F;
-    color: white;
+    background-color: #124B84;
+    color: #e5e7eb;
 }
 
 .report-table th,
@@ -108,6 +108,11 @@
     border: 1px solid #d1d5db;
     padding: 12px 14px;
     text-align: center;
+}
+
+.report-table thead th {
+    background-color: #124B84 !important;
+    color: #e5e7eb !important;
 }
 
 .report-table tbody tr:nth-child(even) {

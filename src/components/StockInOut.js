@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import "./StockInOut.css";
+import "../styles/StockInOut.css";
 
 function StockInOut() {
     const [products, setProducts] = useState([]);

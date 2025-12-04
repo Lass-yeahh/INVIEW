@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from 'react-router-dom';
-import "./Login.css";
+import { useNavigate } from "react-router-dom";
+import "../styles/Login.css";
 import axios from "axios";
 
 function Login() {
@@ -9,13 +9,12 @@ function Login() {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
 
-
     const submit = async (e) => {
         e.preventDefault();
         setError("");
 
         try {
-            const response = await axios.post('https://localhost:7195/api/Auth/login', {
+            const response = await axios.post("https://localhost:7195/api/Auth/login", {
                 username,
                 password,
             });
@@ -25,19 +24,17 @@ function Login() {
             localStorage.setItem("token", response.data.token);
             localStorage.setItem("role", response.data.role);
             localStorage.setItem("username", response.data.username);
+
             if (userRole === "admin") {
                 navigate("/admin/products");
             } else if (userRole === "staff") {
                 navigate("/staff/products");
             }
-
-            console.log('Login success:', response.data);
-
         } catch (error) {
             if (error.response && error.response.data) {
-                setError(error.response.data.message || 'Login failed');
+                setError(error.response.data.message || "Login failed");
             } else {
-                setError('Network or server error');
+                setError("Network or server error");
             }
         }
     };
@@ -50,11 +47,15 @@ function Login() {
             ></div>
             <div className="login-right">
                 <div className="login-card">
+                    <img
+                        src="/WinWireLogo 1.png"
+                        alt="WinWire"
+                        className="winwire-logo"
+                    />
 
-                    <h2>Inventory Login</h2>
+                    <h2>Inview Login</h2>
 
                     <form onSubmit={submit}>
-
                         <input
                             type="text"
                             placeholder="Username"
@@ -62,7 +63,6 @@ function Login() {
                             onChange={(e) => setUsername(e.target.value)}
                             required
                         />
-
                         <input
                             type="password"
                             placeholder="Password"
@@ -70,14 +70,15 @@ function Login() {
                             onChange={(e) => setPassword(e.target.value)}
                             required
                         />
-
                         <button type="submit">Login</button>
-
                         {error && <p className="error">{error}</p>}
                     </form>
 
                     <p className="register-link">
-                        New user? <span onClick={() => window.location.href = "/register"}>Create an account</span>
+                        New user?{" "}
+                        <span onClick={() => (window.location.href = "/register")}>
+                            Create an account
+                        </span>
                     </p>
                 </div>
             </div>

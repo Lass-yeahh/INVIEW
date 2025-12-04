@@ -1,14 +1,12 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import "./Alerts.css";
+import "../styles/Alerts.css";
 
 function Alerts() {
     const [alerts, setAlerts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
     const token = localStorage.getItem("token");
-
     useEffect(() => {
         const fetchLowStock = async () => {
             try {

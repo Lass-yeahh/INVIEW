@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import "./Products.css";
+import "../styles/Products.css";
 
 function ProductsStaff() {
     const [products, setProducts] = useState([]);
@@ -24,18 +24,6 @@ function ProductsStaff() {
             setError("Failed to load products");
         }
     };
-
-    // const startEdit = (product) => {
-    //     setEditProduct({
-    //         id: product.id,
-    //         name: product.name,
-    //         sku: product.sku,
-    //         quantity: product.quantity,
-    //         minStock: product.minStock,
-    //         category: product.category,
-    //         price: product.price,
-    //     });
-    // };
     const startEdit = (product) => {
         setEditProduct({
             id: product.id,
@@ -48,20 +36,6 @@ function ProductsStaff() {
         });
     };
 
-
-    // const updateProduct = async () => {
-    //     try {
-    //         await axios.put(
-    //             `https://localhost:7195/api/Inventory/${editProduct.id}`,
-    //             editProduct,
-    //             { headers: { Authorization: `Bearer ${token}` } }
-    //         );
-    //         setEditProduct(null);
-    //         loadProducts();
-    //     } catch (err) {
-    //         setError("Could not update product");
-    //     }
-    // };
     const updateProduct = async () => {
         try {
             const updatedData = {
@@ -96,7 +70,7 @@ function ProductsStaff() {
 
     return (
         <div className="products-container">
-            <h2>Inventory </h2>
+            <h2>Inventory Products</h2>
 
             {error && <p className="error">{error}</p>}
 

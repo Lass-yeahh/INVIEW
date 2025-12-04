@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { Link } from "react-router-dom";
-import "../components/Sidebar.css";
+import "../styles/Sidebar.css";
 
 export default function SidebarStaff({ isOpen }) {
     const [alertCount, setAlertCount] = useState(0);
